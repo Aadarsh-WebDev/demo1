@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Adarsh | Web Developer & Designer | Premium Portfolio</title>
+    <!-- Google Fonts: Poppins + Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Swiper CSS (testimonials carousel) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Poppins', sans-serif;
+            background-color: #05050A;
+            color: #f0f0f0;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* futuristic dark color palette: cyan, purple, blue gradients */
+        :root {
+            --bg-dark: #05050A;
+            --card-glass: rgba(15, 20, 35, 0.55);
+            --glass-border: rgba(0, 255, 255, 0.2);
+            --cyan-glow: #00ffff;
+            --purple-glow: #b77eff;
+            --blue-glow: #3a6eff;
+            --gradient-1: linear-gradient(135deg, #00ffff20, #3a6eff20);
+            --gradient-accent: linear-gradient(90deg, #00ffff, #b77eff, #3a6eff);
+        }
+
+        /* glassmorphism base */
+        .glass-card {
+            background: var(--card-glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 2rem;
+            transition: all 0.4s ease;
+        }
+
+        .glass-card:hover {
+            border-color: #00ffff80;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        /* smooth scroll + hidden overflow */
+        section {
+            padding: 100px 5%;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            background: linear-gradient(120deg, #ffffff, #aaddff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 2rem;
+            display: inline-block;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        /* navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(0px);
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: rgba(5, 5, 10, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+            padding: 0.8rem 5%;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ddd;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: #00ffff;
+            text-shadow: 0 0 5px cyan;
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: cyan;
+        }
+
+        /* floating motion graphics (background particles) */
+        .motion-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .float-shape {
+            position: absolute;
+            background: radial-gradient(circle, rgba(0,255,255,0.2) 0%, rgba(59,130,246,0) 70%);
+            border-radius: 50%;
+            filter: blur(50px);
+            animation: floatAnimation 18s infinite alternate ease-in-out;
+        }
+
+        @keyframes floatAnimation {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+            100% { transform: translate(40px, -40px) scale(1.2); opacity: 0.6; }
+        }
+
+        /* hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        .hero-content h1 {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+        .hero-content p {
+            font-size: 1.3rem;
+            color: #ccc;
+            margin: 1rem 0;
+        }
+        .typed-text {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #00ffff;
+            text-shadow: 0 0 8px cyan;
+            min-height: 70px;
+        }
+        .btn-group {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+            color: white;
+            box-shadow: 0 0 12px cyan;
+        }
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px cyan;
+        }
+        .btn-outline {
+            border: 1px solid cyan;
+            color: cyan;
+            background: transparent;
+        }
+        .btn-outline:hover {
+            background: cyan;
+            color: black;
+            box-shadow: 0 0 15px cyan;
+        }
+
+        /* Skills: modern progress bars + cards */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        .skill-card {
+            background: rgba(20, 25, 45, 0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            width: 200px;
+            text-align: center;
+            border: 1px solid rgba(0,255,255,0.2);
+            transition: all 0.3s;
+        }
+        .skill-card:hover {
+            transform: translateY(-8px);
+            border-color: cyan;
+            box-shadow: 0 0 18px rgba(0,255,255,0.3);
+        }
+        .skill-name {
+            font-size: 1.2rem;
+            margin: 12px 0 8px;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #2a2a3a;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 12px 0;
+        }
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #00ffff, #b77eff);
+            border-radius: 20px;
+            transition: width 1s ease;
+        }
+
+        /* services cards */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .service-card {
+            text-align: center;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+        .service-card i {
+            font-size: 3rem;
+            background: linear-gradient(135deg, cyan, blue);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        /* portfolio filters + grid */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+        .filter-btn {
+            background: rgba(255,255,255,0.05);
+            border: none;
+            padding: 8px 24px;
+            border-radius: 40px;
+            color: white;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: cyan;
+            color: #05050A;
+            box-shadow: 0 0 12px cyan;
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 2rem;
+        }
+        .project-card {
+            background: rgba(10, 15, 28, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid rgba(0,255,255,0.1);
+        }
+        .project-img {
+            overflow: hidden;
+            height: 220px;
+        }
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .project-card:hover .project-img img {
+            transform: scale(1.1);
+        }
+        .project-info {
+            padding: 1.5rem;
+        }
+        .project-info h3 {
+            margin-bottom: 0.5rem;
+        }
+        .tech-stack {
+            color: cyan;
+            font-size: 0.8rem;
+            margin: 10px 0;
+        }
+        .project-links a {
+            margin-right: 1rem;
+            color: #aaa;
+            text-decoration: none;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .timeline-item {
+            background: rgba(20, 25, 45, 0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-left: 5px solid cyan;
+        }
+
+        /* testimonials slider */
+        .testimonial-slider {
+            overflow: hidden;
+            padding: 1rem;
+        }
+        .testimonial-card {
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(16px);
+            border-radius: 2rem;
+            padding: 2rem;
+            text-align: center;
+            border: 0.5px solid rgba(0,255,255,0.3);
+        }
+        .testimonial-card img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            border: 2px solid cyan;
+        }
+        .stars i {
+            color: gold;
+        }
+
+        /* contact form */
+        .contact-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+        }
+        .contact-form {
+            flex: 1;
+        }
+        .contact-info {
+            flex: 1;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(0,255,255,0.3);
+            border-radius: 1rem;
+            color: white;
+        }
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #25D366;
+            padding: 12px 24px;
+            border-radius: 40px;
+            color: white;
+            text-decoration: none;
+            margin-top: 1rem;
+        }
+        .copy-email {
+            background: rgba(0,255,255,0.2);
+            border: none;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 40px;
+            color: cyan;
+        }
+        footer {
+            background: #03030a;
+            padding: 3rem 5% 1rem;
+            text-align: center;
+            border-top: 1px solid cyan20;
+        }
+
+        /* responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                flex-direction: column;
+                background: #0a0a15e0;
+                backdrop-filter: blur(20px);
+                text-align: center;
+                padding: 2rem;
+                transition: 0.3s;
+                border-radius: 0 0 1rem 1rem;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .menu-btn {
+                display: block;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: cyan;
+            color: black;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            opacity: 0;
+            transition: 0.3s;
+            z-index: 99;
+        }
+        .back-to-top.visible {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="motion-bg">
+    <div class="float-shape" style="width: 300px; height: 300px; top: 10%; left: -100px;"></div>
+    <div class="float-shape" style="width: 450px; height: 450px; bottom: 0%; right: -150px; animation-duration: 22s;"></div>
+    <div class="float-shape" style="width: 200px; height: 200px; top: 40%; left: 70%;"></div>
+    <div class="float-shape" style="width: 250px; height: 250px; bottom: 20%; left: 10%; background: radial-gradient(circle, rgba(183,126,255,0.2), transparent);"></div>
+</div>
+
+<nav id="navbar">
+    <div class="logo">Adarsh.dev</div>
+    <div class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></div>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#timeline">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="container hero-content">
+        <h1>Hi, I'm Adarsh</h1>
+        <p class="subhead">Web Developer | Shopify & WooCommerce Developer | Graphic Designer</p>
+        <div class="typed-text" id="typedText"></div>
+        <p class="short-intro">Crafting premium digital experiences with futuristic design & robust code.</p>
+        <div class="btn-group">
+            <a href="#contact" class="btn btn-primary">Hire Me <i class="fas fa-arrow-right"></i></a>
+            <a href="assets/cv/AdarshCV.pdf" download="AdarshCV.pdf" id="downloadCVBtn" class="btn btn-outline" onclick="downloadCV()">Download CV <i class="fas fa-download"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- <button onclick="downloadCV()">Download CV</button> -->
+
+<script>
+function downloadCV() {
+    const link = document.createElement('a');
+    link.href = './assets/cv/AdarshCV.pdf';
+    link.download = 'AdarshCV.pdf';
+    link.click();
+}
+</script>
+
+<!-- About Section -->
+<section id="about">
+    <div class="container">
+        <div class="section-title"><h2>About Me</h2></div>
+        <div class="glass-card" style="display: flex; flex-wrap: wrap; gap: 2rem; padding: 2rem; align-items: center;">
+            <div style="flex:1; text-align:center;">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Adarsh Profile" style="border-radius: 2rem; width: 220px; height: 220px; object-fit: cover; border: 3px solid cyan;">
+            </div>
+            <div style="flex:2;">
+                <h3>Creative Developer & eCommerce Specialist</h3>
+                <p>I'm Adarsh — a passionate full-stack developer and graphic designer with over 5+ years of hands-on experience in building blazing-fast Shopify stores, WooCommerce solutions, and modern web applications. I blend clean code with pixel-perfect design to deliver stunning digital experiences that drive revenue.</p>
+                <p><strong>Experience:</strong> 50+ projects delivered, 25+ happy clients, 7+ Shopify stores launched. Expert in custom themes, plugin integrations, and performance optimization.</p>
+                <p><strong>Achievements:</strong> Certified Shopify Partner, WooExpert, and design mentor.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills">
+    <div class="container">
+        <div class="section-title"><h2>Technical Arsenal</h2></div>
+        <div class="skills-grid" id="skillsGrid"></div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services">
+    <div class="container">
+        <div class="section-title"><h2>Premium Services</h2></div>
+        <div class="services-grid">
+            <div class="service-card glass-card"><i class="fab fa-shopify"></i><h3>Shopify Store Setup</h3><p>Custom themes, app integration, speed optimization</p></div>
+            <div class="service-card glass-card"><i class="fab fa-wordpress"></i><h3>WooCommerce Design</h3><p>Full eCommerce solution, payment gateways, custom plugins</p></div>
+            <div class="service-card glass-card"><i class="fas fa-code"></i><h3>Web Development</h3><p>Responsive, SEO-friendly modern websites & SPAs</p></div>
+            <div class="service-card glass-card"><i class="fas fa-palette"></i><h3>Landing Page Design</h3><p>High-converting, animated, UX-focused landing pages</p></div>
+            <div class="service-card glass-card"><i class="fas fa-tags"></i><h3>Product Listing</h3><p>Optimized product uploads, inventory sync, SEO listings</p></div>
+            <div class="service-card glass-card"><i class="fas fa-draw-polygon"></i><h3>Logo Design</h3><p>Modern brand identity, vector logos, brand kits</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Portfolio Section -->
+<section id="portfolio">
+    <div class="container">
+        <div class="section-title"><h2>Featured Projects</h2></div>
+        <div class="filter-buttons" id="filterBtns">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="ecommerce">E-Commerce</button>
+            <button class="filter-btn" data-filter="portfolio">Portfolio</button>
+            <button class="filter-btn" data-filter="logo">Logo</button>
+            <button class="filter-btn" data-filter="thumbnail">Thumbnail</button>
+        </div>
+        <div class="portfolio-grid" id="portfolioGrid"></div>
+    </div>
+</section>
+
+<!-- Testimonials Carousel -->
+<section id="testimonials">
+    <div class="container">
+        <div class="section-title"><h2>Client Love</h2></div>
+        <div class="swiper testimonial-slider">
+            <div class="swiper-wrapper" id="testimonialWrapper"></div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Experience Timeline -->
+<section id="timeline">
+    <div class="container">
+        <div class="section-title"><h2>Journey & Milestones</h2></div>
+        <div class="timeline">
+            <div class="timeline-item"><h3>🚀 Freelance Journey</h3><p>2020 – Present: Worked with global brands & startups, delivered 40+ successful projects.</p></div>
+            <div class="timeline-item"><h3>📚 Learning Experience</h3><p>Self-taught developer, certifications in Shopify Dev, React, and advanced WooCommerce.</p></div>
+            <div class="timeline-item"><h3>⚡ Project Experience</h3><p>Led full development for 10+ high-traffic eCommerce stores. Recognized for UX innovation.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+    <div class="container">
+        <div class="section-title"><h2>Let’s Connect</h2></div>
+        <div class="contact-wrapper">
+            <div class="contact-form glass-card" style="padding:2rem;">
+                <h3>Send a Message</h3>
+                <form id="contactForm">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Email Address" required>
+                    <textarea rows="4" placeholder="Project Idea..." required></textarea>
+                    <button type="submit" class="btn btn-primary" style="width:100%">Send <i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+            <div class="contact-info glass-card" style="padding:2rem;">
+                <h3>Reach Directly</h3>
+                <p><i class="fas fa-envelope"></i> adarsh@creativestudio.com <button id="copyEmailBtn" class="copy-email"><i class="fas fa-copy"></i> Copy</button></p>
+                <a href="https://wa.me/919876543210" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> WhatsApp Me</a>
+                <div style="margin: 2rem 0;">
+                    <a href="#" style="color:cyan; margin-right: 15px;"><i class="fab fa-linkedin fa-2x"></i></a>
+                    <a href="#" style="color:cyan; margin-right: 15px;"><i class="fab fa-github fa-2x"></i></a>
+                    <a href="#" style="color:cyan;"><i class="fab fa-twitter fa-2x"></i></a>
+                </div>
+                <div class="copy-message" id="copyMsg" style="color:lightgreen; margin-top:10px;"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="logo" style="margin-bottom:1rem;">Adarsh</div>
+    <div class="quick-links" style="margin:1rem 0;">
+        <a href="#home" style="color:#ccc; margin:0 12px;">Home</a>
+        <a href="#about" style="color:#ccc; margin:0 12px;">About</a>
+        <a href="#services" style="color:#ccc; margin:0 12px;">Services</a>
+        <a href="#portfolio" style="color:#ccc; margin:0 12px;">Work</a>
+    </div>
+    <div style="margin: 1rem 0;">
+        <i class="fab fa-instagram" style="color:#ccc; margin:0 8px;"></i>
+        <i class="fab fa-behance" style="color:#ccc; margin:0 8px;"></i>
+        <i class="fab fa-dribbble" style="color:#ccc; margin:0 8px;"></i>
+    </div>
+    <p>© 2025 Adarsh — All rights reserved. Built with 🔥 for premium experiences.</p>
+</footer>
+
+<a href="#" class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></a>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    // Typing effect
+    const typedElement = document.getElementById('typedText');
+    const roles = ["Web Developer", "Shopify & WooCommerce Expert", "Graphic Designer", "Creative Coder"];
+    let roleIndex = 0, charIndex = 0;
+    let isDeleting = false;
+    function typeEffect() {
+        let currentRole = roles[roleIndex];
+        if(isDeleting) {
+            typedElement.textContent = currentRole.substring(0, charIndex-1);
+            charIndex--;
+        } else {
+            typedElement.textContent = currentRole.substring(0, charIndex+1);
+            charIndex++;
+        }
+        if(!isDeleting && charIndex === currentRole.length) isDeleting = true;
+        if(isDeleting && charIndex === 0) {
+            isDeleting = false;
+            roleIndex = (roleIndex+1) % roles.length;
+        }
+        setTimeout(typeEffect, isDeleting ? 80 : 120);
+    }
+    typeEffect();
+
+    // Navbar background + back to top + mobile menu
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if(window.scrollY > 50) navbar.classList.add('scrolled');
+        else navbar.classList.remove('scrolled');
+        const backBtn = document.getElementById('backToTop');
+        if(window.scrollY > 500) backBtn.classList.add('visible');
+        else backBtn.classList.remove('visible');
+    });
+    document.getElementById('backToTop').addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); });
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('active'));
+    document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('active')));
+
+    // SKILLS data + progress animation (observer)
+    const skillsData = [
+        {name:"Web Development", percent:85},{name:"WordPress WooCommerce Store", percent:85},{name:"Shopify  E-Commerce Store", percent:88},{name:"HTML", percent:95},
+        {name:"CSS", percent:90},{name:"JavaScript", percent:75},{name:"Canva", percent:88},{name:"Thumbnail Logo Banner Design", percent:89}
+    ];
+    const skillsContainer = document.getElementById('skillsGrid');
+    skillsData.forEach(skill => {
+        const card = document.createElement('div'); card.className = 'skill-card';
+        card.innerHTML = `<div class="skill-name">${skill.name}</div><div class="progress-bar"><div class="progress-fill" data-percent="${skill.percent}"></div></div><span>${skill.percent}%</span>`;
+        skillsContainer.appendChild(card);
+    });
+    const skillObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting) {
+                const fill = entry.target;
+                const percent = fill.getAttribute('data-percent');
+                fill.style.width = percent+'%';
+                skillObserver.unobserve(fill);
+            }
+        });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.progress-fill').forEach(el => { el.style.width = '0%'; skillObserver.observe(el); });
+
+    // Portfolio projects (12 items)
+    const projects = [
+        { title: "Urban Vogue Store", desc: "Modern Shopify fashion store with custom filters", tech: "Shopify, Liquid", cat: "ecommerce", img: "https://picsum.photos/id/20/300/200", demo: "#" },
+        { title: "Gadget Hub", desc: "WooCommerce electronics shop", tech: "WooCommerce, PHP", cat: "ecommerce", img: "https://picsum.photos/id/0/300/200", demo: "#" },
+        { title: "Luxury Watches", desc: "Premium watch store with 3D gallery", tech: "Shopify, GSAP", cat: "ecommerce", img: "https://picsum.photos/id/82/300/200", demo: "#" },
+        { title: "Creative Portfolio", desc: "Agency portfolio with animations", tech: "React, Framer", cat: "portfolio", img: "https://picsum.photos/id/106/300/200", demo: "#" },
+        { title: "Freelancer X", desc: "Personal brand portfolio", tech: "HTML, CSS, JS", cat: "portfolio", img: "https://picsum.photos/id/26/300/200", demo: "#" },
+        { title: "Photo Studio Showcase", desc: "Visual artist portfolio", tech: "WordPress", cat: "portfolio", img: "https://picsum.photos/id/96/300/200", demo: "#" },
+        { title: "Nebula Logo", desc: "Tech startup brand identity", tech: "Illustrator", cat: "logo", img: "https://picsum.photos/id/1/300/200", demo: "#" },
+        { title: "GreenLeaf Organic", desc: "Eco-friendly brand mark", tech: "Canva, Photoshop", cat: "logo", img: "https://picsum.photos/id/29/300/200", demo: "#" },
+        { title: "Abstract Flow", desc: "Modern minimalist logo", tech: "Figma", cat: "logo", img: "https://picsum.photos/id/88/300/200", demo: "#" },
+        { title: "Gaming Thumbnail", desc: "Epic battle thumbnail", tech: "Photoshop", cat: "thumbnail", img: "https://picsum.photos/id/91/300/200", demo: "#" },
+        { title: "Tech Review", desc: "Click-driven YouTube thumbnail", tech: "Canva", cat: "thumbnail", img: "https://picsum.photos/id/77/300/200", demo: "#" },
+        { title: "Foodie Delight", desc: "Viral recipe thumbnail", tech: "AI + Design", cat: "thumbnail", img: "https://picsum.photos/id/127/300/200", demo: "#" }
+    ];
+    const portfolioGrid = document.getElementById('portfolioGrid');
+    function renderProjects(filter = "all") {
+        portfolioGrid.innerHTML = '';
+        const filtered = filter === 'all' ? projects : projects.filter(p => p.cat === filter);
+        filtered.forEach(proj => {
+            const card = document.createElement('div'); card.className = 'project-card';
+            card.innerHTML = `
+                <div class="project-img"><img src="${proj.img}" alt="${proj.title}" loading="lazy"></div>
+                <div class="project-info"><h3>${proj.title}</h3><p>${proj.desc}</p><div class="tech-stack"><i class="fas fa-code"></i> ${proj.tech}</div><div class="project-links"><a href="${proj.demo}" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a></div></div>
+            `;
+            portfolioGrid.appendChild(card);
+        });
+    }
+    renderProjects('all');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filterVal = btn.getAttribute('data-filter');
+            renderProjects(filterVal);
+        });
+    });
+
+    // Testimonials with Swiper
+    const testimonials = [
+        { name: "Sarah Johnson", role: "Store Owner", stars: 5, text: "Adarsh built my Shopify store from scratch – sleek design and high conversions!", img: "https://randomuser.me/api/portraits/women/68.jpg" },
+        { name: "Michael Chen", role: "Creative Dir.", stars: 5, text: "Amazing WooCommerce expert. Delivered ahead of schedule and beyond expectations.", img: "https://randomuser.me/api/portraits/men/45.jpg" },
+        { name: "Priya Kapoor", role: "Founder", stars: 5, text: "Graphic design + web dev all in one. His thumbnails boosted our CTR by 200%!", img: "https://randomuser.me/api/portraits/women/90.jpg" }
+    ];
+    const swiperWrapper = document.getElementById('testimonialWrapper');
+    testimonials.forEach(t => {
+        const starsHtml = Array(t.stars).fill('<i class="fas fa-star"></i>').join('');
+        const slide = document.createElement('div'); slide.className = 'swiper-slide';
+        slide.innerHTML = `<div class="testimonial-card"><img src="${t.img}" alt="${t.name}"><h4>${t.name}</h4><div class="stars">${starsHtml}</div><p>“${t.text}”</p></div>`;
+        swiperWrapper.appendChild(slide);
+    });
+    new Swiper('.testimonial-slider', { loop: true, autoplay: { delay: 4000 }, pagination: { el: '.swiper-pagination', clickable: true }, slidesPerView: 1, breakpoints: { 768: { slidesPerView: 2 } } });
+
+    // Contact form alert
+    document.getElementById('contactForm').addEventListener('submit', (e) => { e.preventDefault(); alert("✨ Message sent! Adarsh will reply within 24 hours."); e.target.reset(); });
+    // Copy email
+    const copyBtn = document.getElementById('copyEmailBtn');
+    copyBtn.addEventListener('click', () => { navigator.clipboard.writeText('adarsh@creativestudio.com'); document.getElementById('copyMsg').innerText = '✅ Email copied!'; setTimeout(()=>document.getElementById('copyMsg').innerText='', 2000); });
+    // Download CV simulation
+    document.getElementById('downloadCVBtn').addEventListener('click', (e) => { e.preventDefault(); alert("📄 Sample CV: Adarsh_Developer_Resume.pdf would download. (demo)");
+    });
+    // Smooth scroll for all internal links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            let href = this.getAttribute('href');
+            if(href !== "#" && href !== "" && href !== "#home" && href !== "#" && href !== "#portfolio") {
+                const target = document.querySelector(href);
+                if(target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+            }
+        });
+    });
+</script>
+</body>
+</html>
